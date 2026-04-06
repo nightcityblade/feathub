@@ -12,7 +12,7 @@
 # See the License for the specific language governing permissions and
 # limitations under the License.
 import json
-from datetime import datetime
+from datetime import datetime, timezone
 from hashlib import sha256
 from typing import List, Optional, Dict, Any, Tuple
 
@@ -170,7 +170,7 @@ class MySqlRegistry(Registry):
             self.tables[table.name] = (
                 table,
                 table.build(self, force_update=force_update, props=props),
-                datetime.utcnow(),
+                datetime.now(timezone.utc),
             )
             result.append(self.tables[table.name][1])
 
